@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Word Order in Questions – Simple Present</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --primary-300:#F9C97A;
+      --primary-500:#F4A329;
+      --primary-700:#B45309;
+      --secondary-300:#7EDAD6;
+      --secondary-500:#2BB6B4;
+      --secondary-700:#0F766E;
+      --accent-300:#F49DB8;
+      --accent-500:#E8467B;
+      --accent-700:#A61E4D;
+      --bg:#FFF7F2;
+      --surface:#FFFFFF;
+      --surface-alt:#F5F7FA;
+      --border:#E6E9EF;
+      --text:#1F2937;
+      --text-2:#4B5563;
+      --text-muted:#6B7280;
+      --text-inverse:#FFFFFF;
+      --success:#2F9E44;
+      --warning:#F59F00;
+      --error:#D92D20;
+      --info:#2563EB;
+
+      --radius-card:16px;
+      --radius-pill:9999px;
+      --shadow-card:0 4px 14px rgba(17,24,39,0.08);
+      --transition-fast:180ms ease;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .app-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 16px 32px;
+    }
+
+    header.app-header {
+      margin-bottom: 24px;
+    }
+
+    .app-title {
+      font-size: 32px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+
+    .app-subtitle {
+      margin: 0;
+      font-size: 16px;
+      color: var(--text-2);
+      max-width: 640px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.2fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      padding: 20px 20px 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .card-label {
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--secondary-300);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .card-body {
+      font-size: 15px;
+      color: var(--text-2);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .stats {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .button {
+      border-radius: var(--radius-pill);
+      border: none;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), 
+                  color var(--transition-fast),
+                  box-shadow var(--transition-fast),
+                  transform var(--transition-fast),
+                  border-color var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .button-primary {
+      background: var(--primary-700);
+      color: var(--text-inverse);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+    }
+    .button-primary:hover:not(:disabled) {
+      filter: brightness(0.95);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.14);
+    }
+
+    .button-ghost {
+      background: transparent;
+      color: var(--primary-700);
+      border: 1px solid var(--primary-300);
+    }
+    .button-ghost:hover:not(:disabled) {
+      background: rgba(249,201,122,0.24);
+    }
+
+    .button:disabled {
+      opacity: 0.65;
+      cursor: default;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .zones {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .zone-label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .word-pool,
+    .sentence-builder {
+      min-height: 68px;
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .sentence-builder {
+      background: #fff;
+      border-style: solid;
+    }
+
+    .word-chip {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 15px;
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color var(--transition-fast),
+                  box-shadow var(--transition-fast),
+                  transform var(--transition-fast),
+                  border-color var(--transition-fast);
+      user-select: none;
+    }
+
+    .word-chip:hover {
+      background: var(--secondary-300);
+      box-shadow: 0 2px 6px rgba(15,118,110,0.2);
+      transform: translateY(-1px);
+      border-color: var(--secondary-500);
+    }
+
+    .word-chip.disabled {
+      cursor: default;
+      opacity: 0.4;
+      pointer-events: none;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .sentence-text {
+      font-size: 16px;
+      min-height: 24px;
+      color: var(--text);
+    }
+
+    .sentence-placeholder {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 14px;
+      min-height: 20px;
+    }
+
+    .feedback.success {
+      color: var(--success);
+    }
+
+    .feedback.error {
+      color: var(--error);
+    }
+
+    .feedback.info {
+      color: var(--info);
+    }
+
+    .hint-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .side-card-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+
+    .side-card-section {
+      margin-bottom: 16px;
+    }
+
+    .side-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--text-2);
+    }
+
+    .pill-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-2);
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--secondary-500);
+    }
+
+    .sentence-target {
+      font-family: "Courier New", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier", monospace;
+      font-size: 13px;
+      padding: 4px 8px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .small-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <h1 class="app-title">word order in questions</h1>
+      <p class="app-subtitle">
+        click the words in the correct order to build a simple present question. 
+        when you are happy with your sentence, choose “check answer”.
+      </p>
+    </header>
+
+    <div class="layout">
+      <!-- Main activity card -->
+      <section class="card" aria-label="word order activity">
+        <div class="card-header">
+          <h2 class="card-title">build the question</h2>
+          <span class="card-label" id="questionCounter">question 1 of 50</span>
+        </div>
+        <div class="card-body">
+          <div class="controls-row">
+            <button class="button button-ghost" id="resetBtn" type="button">
+              reset sentence
+            </button>
+            <button class="button button-primary" id="checkBtn" type="button">
+              check answer
+            </button>
+            <button class="button button-ghost" id="nextBtn" type="button" disabled>
+              next question
+            </button>
+            <span class="stats" id="statsText">score: 0 correct • 0 tried</span>
+          </div>
+
+          <div class="zones">
+            <div>
+              <div class="zone-label">word pool</div>
+              <div class="word-pool" id="wordPool" aria-label="word pool area">
+                <!-- word chips go here -->
+              </div>
+            </div>
+
+            <div>
+              <div class="zone-label">your question</div>
+              <div class="sentence-builder" id="sentenceBuilder" aria-label="sentence building area">
+                <span class="sentence-placeholder" id="sentencePlaceholder">
+                  click on the words above to add them here in the correct order.
+                </span>
+              </div>
+              <div class="small-label" id="tokenInfo"></div>
+            </div>
+          </div>
+
+          <div class="feedback info" id="feedback"></div>
+          <p class="hint-text">
+            hint: all questions are in the simple present. there is only one correct word order.
+          </p>
+        </div>
+      </section>
+
+      <!-- Side info / teacher corner -->
+      <aside class="card" aria-label="instructions and info">
+        <div class="card-body">
+          <div class="side-card-section">
+            <h3 class="side-card-title">how to use this activity</h3>
+            <ol class="side-list">
+              <li>students click the chips in the <strong>correct order</strong> to build a question.</li>
+              <li>they select <strong>check answer</strong> to see if it is correct.</li>
+              <li>if it is correct, they move on with <strong>next question</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="side-card-section">
+            <h3 class="side-card-title">focus</h3>
+            <p style="margin: 0 0 6px;">
+              target structure: <strong>simple present questions</strong> (yes/no and wh-questions).
+            </p>
+            <div class="sentence-target" id="targetPreview">
+              target: –
+            </div>
+          </div>
+
+          <div class="side-card-section">
+            <h3 class="side-card-title">progress</h3>
+            <div class="pill-stat">
+              <span class="pill-dot"></span>
+              <span id="progressPillText">0 / 50 questions completed</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // question database (all lowercase, simple present; unique word order)
+    const QUESTIONS = [
+      { id: 1,  question: "do you like football?" },
+      { id: 2,  question: "does she play tennis?" },
+      { id: 3,  question: "do they live in budapest?" },
+      { id: 4,  question: "does mark work at a bank?" },
+      { id: 5,  question: "do we need more time?" },
+      { id: 6,  question: "where do you live?" },
+      { id: 7,  question: "what do you do on weekends?" },
+      { id: 8,  question: "when do they start school?" },
+      { id: 9,  question: "why does she cry?" },
+      { id: 10, question: "how do you make this cake?" },
+      { id: 11, question: "is she your teacher?" },
+      { id: 12, question: "are you ready?" },
+      { id: 13, question: "is the shop open today?" },
+      { id: 14, question: "are the children hungry?" },
+      { id: 15, question: "is your brother at home?" },
+      { id: 16, question: "who do you trust?" },
+      { id: 17, question: "who does he meet on fridays?" },
+      { id: 18, question: "what does your father cook on sundays?" },
+      { id: 19, question: "where does anna go after work?" },
+      { id: 20, question: "why do they study english?" },
+      { id: 21, question: "do you drink coffee?" },
+      { id: 22, question: "does he watch tv in the evenings?" },
+      { id: 23, question: "do they travel a lot?" },
+      { id: 24, question: "does your sister read books?" },
+      { id: 25, question: "do the students like their teacher?" },
+      { id: 26, question: "where do your parents work?" },
+      { id: 27, question: "why does he want a new phone?" },
+      { id: 28, question: "when do you have english lessons?" },
+      { id: 29, question: "what do they eat for lunch?" },
+      { id: 30, question: "how does this machine work?" },
+      { id: 31, question: "is your car expensive?" },
+      { id: 32, question: "are your friends at school?" },
+      { id: 33, question: "is your job difficult?" },
+      { id: 34, question: "are these shoes yours?" },
+      { id: 35, question: "is the test easy?" },
+      { id: 36, question: "who do they visit on sundays?" },
+      { id: 37, question: "who does your teacher help?" },
+      { id: 38, question: "what do you need today?" },
+      { id: 39, question: "where does your cousin live?" },
+      { id: 40, question: "why do your friends laugh?" },
+      { id: 41, question: "do you work on saturdays?" },
+      { id: 42, question: "does your mother drive to work?" },
+      { id: 43, question: "do they eat breakfast at home?" },
+      { id: 44, question: "does peter study a lot?" },
+      { id: 45, question: "do the dogs sleep outside?" },
+      { id: 46, question: "when does the movie start?" },
+      { id: 47, question: "what does she want for dinner?" },
+      { id: 48, question: "where do your brothers play football?" },
+      { id: 49, question: "why does the baby cry?" },
+      { id: 50, question: "how do you spell your name?" }
+    ];
+
+    const wordPoolEl = document.getElementById("wordPool");
+    const sentenceBuilderEl = document.getElementById("sentenceBuilder");
+    const sentencePlaceholderEl = document.getElementById("sentencePlaceholder");
+    const feedbackEl = document.getElementById("feedback");
+    const statsTextEl = document.getElementById("statsText");
+    const questionCounterEl = document.getElementById("questionCounter");
+    const progressPillTextEl = document.getElementById("progressPillText");
+    const targetPreviewEl = document.getElementById("targetPreview");
+    const tokenInfoEl = document.getElementById("tokenInfo");
+
+    const resetBtn = document.getElementById("resetBtn");
+    const checkBtn = document.getElementById("checkBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    let currentQuestion = null;
+    let currentTokens = [];
+    let chosenIndices = [];
+    let remainingIndices = [];
+    let scoreCorrect = 0;
+    let scoreTried = 0;
+    let questionsCompleted = 0;
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function initQuestionOrder() {
+      remainingIndices = QUESTIONS.map((q, i) => i);
+      shuffleArray(remainingIndices);
+    }
+
+    function pickNextQuestionIndex() {
+      if (remainingIndices.length === 0) return null;
+      return remainingIndices.shift();
+    }
+
+    function renderQuestion(questionObj) {
+      currentQuestion = questionObj;
+      const tokens = questionObj.question.split(" ");
+      currentTokens = tokens;
+      chosenIndices = [];
+      feedbackEl.textContent = "";
+      feedbackEl.className = "feedback info";
+
+      // update UI labels
+      const total = QUESTIONS.length;
+      const answered = questionsCompleted;
+      const currentNumber = answered + 1 <= total ? answered + 1 : total;
+      questionCounterEl.textContent = `question ${currentNumber} of ${total}`;
+      progressPillTextEl.textContent = `${answered} / ${total} questions completed`;
+      targetPreviewEl.textContent = "target: " + questionObj.question;
+      tokenInfoEl.textContent = `words in this question: ${tokens.length}`;
+
+      // render word pool
+      wordPoolEl.innerHTML = "";
+      sentenceBuilderEl.innerHTML = "";
+      sentenceBuilderEl.appendChild(sentencePlaceholderEl);
+      sentencePlaceholderEl.style.display = "inline";
+
+      const indices = tokens.map((_, i) => i);
+      shuffleArray(indices);
+
+      indices.forEach(idx => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "word-chip";
+        chip.textContent = tokens[idx];
+        chip.dataset.index = String(idx);
+        chip.addEventListener("click", () => handleWordClick(idx, chip));
+        wordPoolEl.appendChild(chip);
+      });
+
+      resetBtn.disabled = false;
+      checkBtn.disabled = false;
+      nextBtn.disabled = true;
+    }
+
+    function handleWordClick(index, chipEl) {
+      if (chosenIndices.includes(index)) return;
+      chosenIndices.push(index);
+      chipEl.classList.add("disabled");
+
+      if (sentencePlaceholderEl && sentencePlaceholderEl.parentNode === sentenceBuilderEl) {
+        sentencePlaceholderEl.style.display = "none";
+      }
+
+      const newTokenEl = document.createElement("span");
+      newTokenEl.className = "sentence-text";
+      newTokenEl.textContent = buildSentenceFromIndices(chosenIndices);
+      sentenceBuilderEl.innerHTML = "";
+      sentenceBuilderEl.appendChild(newTokenEl);
+    }
+
+    function buildSentenceFromIndices(indices) {
+      return indices.map(i => currentTokens[i]).join(" ");
+    }
+
+    function resetCurrentSentence() {
+      chosenIndices = [];
+      feedbackEl.textContent = "";
+      feedbackEl.className = "feedback info";
+
+      const chips = wordPoolEl.querySelectorAll(".word-chip");
+      chips.forEach(chip => chip.classList.remove("disabled"));
+
+      sentenceBuilderEl.innerHTML = "";
+      sentenceBuilderEl.appendChild(sentencePlaceholderEl);
+      sentencePlaceholderEl.style.display = "inline";
+    }
+
+    function checkAnswer() {
+      if (!currentQuestion) return;
+      if (chosenIndices.length === 0) {
+        feedbackEl.textContent = "add some words first before checking.";
+        feedbackEl.className = "feedback info";
+        return;
+      }
+
+      const userSentence = buildSentenceFromIndices(chosenIndices).trim();
+      const target = currentQuestion.question.trim();
+
+      scoreTried++;
+      if (userSentence === target) {
+        feedbackEl.textContent = "correct – well done!";
+        feedbackEl.className = "feedback success";
+        scoreCorrect++;
+        checkBtn.disabled = true;
+        resetBtn.disabled = true;
+        nextBtn.disabled = false;
+        questionsCompleted++;
+      } else {
+        feedbackEl.textContent = "not quite. try again or reset the sentence.";
+        feedbackEl.className = "feedback error";
+      }
+
+      statsTextEl.textContent = `score: ${scoreCorrect} correct • ${scoreTried} tried`;
+      progressPillTextEl.textContent = `${questionsCompleted} / ${QUESTIONS.length} questions completed`;
+    }
+
+    function goToNextQuestion() {
+      const nextIndex = pickNextQuestionIndex();
+      if (nextIndex === null) {
+        feedbackEl.textContent = "you have completed all questions in this set.";
+        feedbackEl.className = "feedback success";
+        resetBtn.disabled = true;
+        checkBtn.disabled = true;
+        nextBtn.disabled = true;
+        questionCounterEl.textContent = `question ${QUESTIONS.length} of ${QUESTIONS.length}`;
+        return;
+      }
+      const q = QUESTIONS[nextIndex];
+      renderQuestion(q);
+    }
+
+    // event listeners
+    resetBtn.addEventListener("click", resetCurrentSentence);
+    checkBtn.addEventListener("click", checkAnswer);
+    nextBtn.addEventListener("click", goToNextQuestion);
+
+    // init app
+    initQuestionOrder();
+    const firstIndex = pickNextQuestionIndex();
+    if (firstIndex !== null) {
+      renderQuestion(QUESTIONS[firstIndex]);
+    }
+  </script>
+</body>
+</html>
